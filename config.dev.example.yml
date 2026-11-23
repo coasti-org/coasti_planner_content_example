@@ -2,7 +2,7 @@
 #
 # Keep this file in the extension root and pass its path to the backend:
 #
-#     coasti-planner config.dev.example.yml
+#     coasti-planner --config config.dev.example.yml run
 #
 # Relative paths resolve against this file, so `data/...` and `extensions[].path`
 # are read relative to the folder holding the config.
