@@ -3,49 +3,45 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from coasti_planner.extensions.models import (
-    CellAccess,
+from coasti_planner.extension.sdk import (
     Column,
-    ColumnDType,
     ColumnStyle,
+    DType,
     Table,
+    WriteBack,
 )
 
 if TYPE_CHECKING:
-    from coasti_planner.extensions.models import User
+    from coasti_planner.extension.sdk import User
 
 
-def can_access(
+def can_view(
     *,
     user: User,
     column: str,
     row: dict[str, object],
-) -> CellAccess:
-    """Return whether a user can read and/or write one cell in a table.
+) -> bool:
+    """Return whether a user may see one cell of the table."""
+    return True
 
-    # Arguments
-    - ``rows`` contains the data of the row (mapping column names to values)
-      and can be used to decide access based on the row's content.
-    - ``column`` is the name of the column for which access is requested.
-    - ``user`` contains details of the user requesting access, including their groups
-      and rules.
 
-    # Returns
-    - ``CellAccess`` a tuple of two booleans (read, write)
+def can_write(
+    *,
+    user: User,
+    column: str,
+    row: dict[str, object],
+) -> bool:
+    """Return whether a user may change one cell of the table.
+
+    A row lists the roles allowed to edit it in ``can_edit_roles``. Only the
+    amount and the active flag are editable, and only while the row is a draft.
     """
-
-    can_read = True
-
-    # unpack the column, it holds a list of comma-separated roles as string
     allowed_roles = str(row.get("can_edit_roles", "")).split(",")
-
-    can_write = (
+    return (
         any(role in allowed_roles for role in user.roles)
         and column in {"betrag", "is_active"}
         and row.get("status") == "draft"
     )
-
-    return CellAccess(can_read, can_write)
 
 
 dummy_table = Table(
@@ -53,65 +49,66 @@ dummy_table = Table(
     name="My Awesome Filter",
     description="My Awesome Filter Description",
     sql=Path("./dummy_table.sql"),
-    can_access=can_access,
+    can_view=can_view,
+    write_back=WriteBack(can_write=can_write),
     columns=[
         Column(
             id="row_id",
             name="Row ID",
-            data_type=ColumnDType.INTEGER,
+            data_type=DType.INTEGER,
             description="Stabile ID des Datensatzes",
             is_key=True,
         ),
         Column(
             id="kreis",
             name="Kreis",
-            data_type=ColumnDType.STRING,
+            data_type=DType.STRING,
             description="Kreis, dem die Buchung zugeordnet ist",
         ),
         Column(
             id="amt",
             name="Amt",
-            data_type=ColumnDType.STRING,
+            data_type=DType.STRING,
             description="Zuständiges Amt",
         ),
         Column(
             id="haushaltstelle",
             name="Haushaltstelle",
-            data_type=ColumnDType.STRING,
+            data_type=DType.STRING,
             description="Haushaltsstelle der Buchung",
         ),
         Column(
             id="konto",
             name="Konto",
-            data_type=ColumnDType.STRING,
+            data_type=DType.STRING,
             description="Sachkonto der Buchung",
             style=ColumnStyle(width=120),
         ),
         Column(
             id="betrag",
             name="Betrag",
-            data_type=ColumnDType.FLOAT,
+            data_type=DType.FLOAT,
             description="Betrag der Buchung in Euro",
             style=ColumnStyle(width=120),
         ),
         Column(
             id="datum",
             name="Datum",
-            data_type=ColumnDType.DATE,
+            data_type=DType.DATE,
             description="Datum der Buchung im ISO-Format",
             style=ColumnStyle(width=120),
         ),
         Column(
             id="is_active",
             name="On?",
-            data_type=ColumnDType.BOOLEAN,
+            data_type=DType.BOOLEAN,
             description="Gibt an, ob der Datensatz aktiv ist",
             style=ColumnStyle(width=60),
         ),
         Column(
             id="can_edit_roles",
             name="Bearbeitungsrollen",
-            data_type=ColumnDType.STRING,
+            data_type=DType.STRING,
             description=(
                 "Kommagetrennte Liste der Rollen, die den Datensatz bearbeiten dürfen"
             ),
@@ -119,7 +116,7 @@ dummy_table = Table(
         Column(
             id="status",
             name="Status",
-            data_type=ColumnDType.STRING,
+            data_type=DType.STRING,
             description="Status des Datensatzes: draft, locked oder done",
         ),
     ],

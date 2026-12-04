@@ -1,7 +1,11 @@
 import { theme } from "antd";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useExtension, useScreenNavigation } from "@coasti/planner-ui/contexts";
+import {
+  useExtension,
+  useScreenNavigation,
+  useScreenUrl,
+} from "@coasti/planner-ui/contexts";
 
 /**
  * Visual state of one node in a process diagram.
@@ -290,7 +294,8 @@ export function MermaidDiagram({
 }: MermaidDiagramProps) {
   const { token } = theme.useToken();
   const navigateToScreen = useScreenNavigation();
-  const extension = useExtension();
+  const screenUrl = useScreenUrl();
+  const { screens } = useExtension();
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Mermaid cannot render React links, so `buildSource` turns these into
@@ -301,15 +306,15 @@ export function MermaidDiagram({
       return [];
     }
     return Object.entries(nodeScreenLinks).map(([nodeId, screenId]) => {
-      const screen = extension.screens.get(screenId);
+      const screen = screens.get(screenId);
       return {
         nodeId,
         screenId,
-        url: extension.screen_url(screenId),
+        url: screenUrl(screenId),
         tooltip: `Open ${screen?.name ?? screenId}`,
       };
     });
-  }, [nodeScreenLinks, extension]);
+  }, [nodeScreenLinks, screens, screenUrl]);
 
   const source = useMemo(
     () => buildSource(chart, nodeStates, token, links),

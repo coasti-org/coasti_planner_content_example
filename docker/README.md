@@ -52,7 +52,7 @@ Use two integrated terminals, or the `dev:backend` / `dev:extension` tasks:
 
 ```bash
 # terminal 1
-coasti-planner config.dev.yml
+coasti-planner --config config.dev.yml run
 
 # terminal 2
 pnpm dev
@@ -111,7 +111,7 @@ Inside the container, prepare the workspace and start the backend:
 
 ```bash
 bash .devcontainer/post-create.sh
-coasti-planner config.dev.yml
+coasti-planner --config config.dev.yml run
 ```
 
 In a second host terminal, start the extension and run the checks:
@@ -192,7 +192,7 @@ the host as a bind mount at `/workspaces/<repo>`.
 | `postCreateCommand` | once per creation or rebuild           | load token, chown volumes, write pnpm auth config, `pnpm install`, `config.dev.yml`, dummy DB                           |
 | VS Code attach      | after setup                            | server and remote extensions start in the container                                                                     |
 | `postStartCommand`  | every start                            | `pnpm install --frozen-lockfile` re-sync                                                                                |
-| Terminal            | on demand                              | `coasti-planner config.dev.yml`, `pnpm dev`                                                                             |
+| Terminal            | on demand                              | `coasti-planner --config config.dev.yml run`, `pnpm dev`                                                                |
 
 ### Where things live
 

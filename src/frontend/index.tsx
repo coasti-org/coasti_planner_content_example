@@ -8,7 +8,7 @@ import { OutletScreen } from "./outletScreen";
 import { ScreenA } from "./screenA";
 
 export function activate(context: ExtensionRuntimeContract): void {
-  context.set_home_screen(HomePage, { id: "home", name: "Home" });
+  context.set_home_screen(HomePage, { name: "Home" });
   context.set_card(LandingPageCard);
   context.add_screen(ApplicationScreen, {
     id: "application",

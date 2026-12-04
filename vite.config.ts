@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { federation } from "@module-federation/vite";
 import react from "@vitejs/plugin-react";
 import { load } from "js-yaml";
-import { defineConfig, loadEnv, type Plugin } from "vite";
+import { defineConfig, type Plugin } from "vite";
 
 import {
   CONTRACT_VERSION,
@@ -51,7 +51,7 @@ function manifestPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   server: {
     host: true,
     port: 5174,
@@ -62,6 +62,7 @@ export default defineConfig(({ mode }) => ({
     federation({
       name: manifest.id,
       filename: "remoteEntry.js",
+      dev: { remoteHmr: true },
       exposes: {
         "./index": "./src/frontend/index.tsx",
       },
@@ -101,14 +102,7 @@ export default defineConfig(({ mode }) => ({
       // Use the host's runtime-core instead of bundling a second copy.
       experiments: { externalRuntime: true },
     }),
-    // Point the refresh runtime at the host when a Vite host serves this
-    // extension. Unset for a built host, which injects its own runtime.
-    react(
-      (() => {
-        const devHostUrl = loadEnv(mode, ".")["VITE_DEV_HOST_URL"];
-        return devHostUrl === undefined ? {} : { reactRefreshHost: devHostUrl };
-      })(),
-    ),
+    react(),
   ],
   build: {
     target: "es2022",

@@ -17,7 +17,7 @@ Example content package for the Coasti Planner: a React extension in
 
 ```bash
 # terminal 1
-coasti-planner config.dev.yml
+coasti-planner --config config.dev.yml run
 
 # terminal 2
 pnpm dev
@@ -88,14 +88,14 @@ cp config.dev.example.yml config.dev.yml
 
 ```bash
 pnpm build
-coasti-planner config.prod.example.yml
+coasti-planner --config config.prod.example.yml run
 ```
 
 **Development (backend reload + Vite dev server)**
 
 ```bash
 # terminal 1
-coasti-planner config.dev.example.yml
+coasti-planner --config config.dev.example.yml run
 
 # terminal 2
 pnpm dev
