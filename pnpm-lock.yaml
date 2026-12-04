@@ -25,11 +25,11 @@ importers:
         version: 19.3.0(react@19.3.0)
     devDependencies:
       '@coasti/planner-contract':
-        specifier: 0.2.5
-        version: 0.2.5
+        specifier: 0.3.0
+        version: 0.3.0
       '@coasti/planner-ui':
-        specifier: 0.2.5
-        version: 0.2.5(@glideapps/glide-data-grid@6.0.3(lodash@4.18.1)(marked@4.3.0)(react-dom@19.3.0(react@19.3.0))(react-responsive-carousel@3.2.23)(react@19.3.0))(@tanstack/react-query@5.108.0(@types/react@19.3.0)(react@19.3.0))(@tanstack/react-router@1.170.46(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(antd@6.6.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 0.3.0
+        version: 0.3.0(@glideapps/glide-data-grid@6.0.3(lodash@4.18.1)(marked@4.3.0)(react-dom@19.3.0(react@19.3.0))(react-responsive-carousel@3.2.23)(react@19.3.0))(@tanstack/react-query@5.108.0(@types/react@19.3.0)(react@19.3.0))(@tanstack/react-router@1.170.46(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(antd@6.6.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@module-federation/vite':
         specifier: ^1.23.1
         version: 1.23.1(typescript@7.0.2)(vite@8.3.2(@types/node@24.19.2))
@@ -223,11 +223,11 @@ packages:
   '@chevrotain/utils@13.2.0':
     resolution: {integrity: sha512-SzKYY68rseOrb9KILVzPsl6SjkQtdWw01SRGB5aCVI5kFcHltQsOYV3JB0Ffst72DgkvHCyDQ0NLwxtmCCf97Q==}
 
-  '@coasti/planner-contract@0.2.5':
-    resolution: {integrity: sha512-LrS9ZJpfTcMS8AfOfucpphURnk/9SgMGRehgxZLep/fbGHYJhhJmFi+rILWHrGhNeYJf2fhQ931F3c21vsEczw==, tarball: https://git.linkfish.eu/api/packages/coasti/npm/%40coasti%2Fplanner-contract/-/0.2.5/planner-contract-0.2.5.tgz}
+  '@coasti/planner-contract@0.3.0':
+    resolution: {integrity: sha512-D+3D1qg62yHxhyJnjGv0Rflu8eT0RaSkJhfcapuTjHi4BdSbWlE0XAcL/woz42qUdlIKc0j9H8LRmY7jr64Rwg==, tarball: https://git.linkfish.eu/api/packages/coasti/npm/%40coasti%2Fplanner-contract/-/0.3.0/planner-contract-0.3.0.tgz}
 
-  '@coasti/planner-ui@0.2.5':
-    resolution: {integrity: sha512-o7NR07HHDUU0eJ/ucPzffDJy1XSy3EwXTMYeRm84PadFnLoTcttJbWBo9LgfDF1J/5NqKnQFAsZHRaqqYQ+hpw==, tarball: https://git.linkfish.eu/api/packages/coasti/npm/%40coasti%2Fplanner-ui/-/0.2.5/planner-ui-0.2.5.tgz}
+  '@coasti/planner-ui@0.3.0':
+    resolution: {integrity: sha512-ZnyqjU5Fpp0IfEUBSxiZ8DVv07tCuIGYh3faCTDchrSQsVLOCrRAaYxy7zupd5w4KwLVeL0q5Ihw6SDwzSzXKw==, tarball: https://git.linkfish.eu/api/packages/coasti/npm/%40coasti%2Fplanner-ui/-/0.3.0/planner-ui-0.3.0.tgz}
     peerDependencies:
       '@glideapps/glide-data-grid': ^6.0.3
       '@tanstack/react-query': ^5.104.1
@@ -2248,11 +2248,12 @@ snapshots:
 
   '@chevrotain/utils@13.2.0': {}
 
-  '@coasti/planner-contract@0.2.5': {}
+  '@coasti/planner-contract@0.3.0': {}
 
-  '@coasti/planner-ui@0.2.5(@glideapps/glide-data-grid@6.0.3(lodash@4.18.1)(marked@4.3.0)(react-dom@19.3.0(react@19.3.0))(react-responsive-carousel@3.2.23)(react@19.3.0))(@tanstack/react-query@5.108.0(@types/react@19.3.0)(react@19.3.0))(@tanstack/react-router@1.170.46(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(antd@6.6.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@coasti/planner-ui@0.3.0(@glideapps/glide-data-grid@6.0.3(lodash@4.18.1)(marked@4.3.0)(react-dom@19.3.0(react@19.3.0))(react-responsive-carousel@3.2.23)(react@19.3.0))(@tanstack/react-query@5.108.0(@types/react@19.3.0)(react@19.3.0))(@tanstack/react-router@1.170.46(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(antd@6.6.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@coasti/planner-contract': 0.2.5
+      '@ant-design/icons': 6.3.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@coasti/planner-contract': 0.3.0
       '@glideapps/glide-data-grid': 6.0.3(lodash@4.18.1)(marked@4.3.0)(react-dom@19.3.0(react@19.3.0))(react-responsive-carousel@3.2.23)(react@19.3.0)
       '@tanstack/react-query': 5.108.0(@types/react@19.3.0)(react@19.3.0)
       '@tanstack/react-router': 1.170.46(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
