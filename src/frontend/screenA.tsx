@@ -19,7 +19,10 @@ export function ScreenA() {
       <SidebarLayout.Content>
         <h3>Extension screen</h3>
         <p>This screen uses Ant Design with the host theme.</p>
-        <ActionButton actionId="dummy_notify_action">
+        <ActionButton
+          actionId="dummy_notify_with_params"
+          params={{ message: "My Message", sender: "Developer" }}
+        >
           Notify the backend
         </ActionButton>
         <h4>SQLite Table</h4>
