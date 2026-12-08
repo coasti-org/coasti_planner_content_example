@@ -49,6 +49,9 @@ fixable = ["ALL"]
 # runtime, so imports used in models must remain runtime imports.
 runtime-evaluated-base-classes = ["pydantic.BaseModel"]
 
+[tool.ruff.format]
+line-ending = "lf"
+
 [tool.mypy]
 # Also the interpreter every environment creates: .github/actions/setup-backend
 # reads this value instead of pinning its own Python version.
