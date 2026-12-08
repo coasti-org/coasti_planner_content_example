@@ -20,10 +20,19 @@ const columnOverrides: ColumnOverrides = {
   status: { hidden: true },
 };
 
+const statusLabels: Record<string, string> = {
+  draft: "Draft",
+  locked: "Locked",
+  done: "Done",
+};
+
 const extraColumns: ExtraColumns = {
   status_label: {
     title: "Status",
-    label: (cell) => String(cell.row["status"] ?? ""),
+    label: (cell) => {
+      const status = String(cell.row["status"] ?? "");
+      return statusLabels[status] ?? status;
+    },
     width: 120,
   },
 };
