@@ -58,6 +58,7 @@ files = [
     "src/backend/filters",
     "src/backend/actions",
     "src/backend/outlets",
+    "src/backend/ingestions",
     "scripts",
 ]
 mypy_path = ["."]

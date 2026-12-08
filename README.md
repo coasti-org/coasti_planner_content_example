@@ -2,7 +2,7 @@
 
 Example content package for the Coasti Planner: a React extension in
 `src/frontend/` and Python extension modules in `src/backend/` (`tables/`,
-`filters/`, `actions/`, and `outlets/`).
+`filters/`, `actions/`, `outlets/`, and `ingestions/`).
 
 ## Run in Docker
 
@@ -102,6 +102,13 @@ pnpm dev
 ```
 
 Visit `localhost:8000`; the extension hot-reloads from `http://localhost:5174`.
+
+## Example CSV ingestion
+
+`src/backend/ingestions/read_csv.py` declares the `ingest_table` view and an
+ingestion that imports `data/ingest_sample.csv` into it. With the backend
+running, open `http://localhost:8000/test-upload`, choose this extension and
+**Import CSV**, then upload the sample file.
 
 ## Extension Development
 

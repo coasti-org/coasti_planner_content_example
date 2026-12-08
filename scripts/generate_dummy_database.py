@@ -104,6 +104,17 @@ def build_sql(
             "",
             "INSERT INTO process_state (current_stage) VALUES ('draft');",
             "",
+            "-- CSV ingestion target for the example ingestion. Rows arrive from",
+            "-- data/ingest_sample.csv or the framework's upload test page.",
+            "DROP TABLE IF EXISTS ingest_table;",
+            "",
+            "CREATE TABLE ingest_table (",
+            "    id TEXT PRIMARY KEY,",
+            "    soll REAL NOT NULL,",
+            "    ist REAL,",
+            "    konto_nr REAL",
+            ");",
+            "",
         )
     )
 
