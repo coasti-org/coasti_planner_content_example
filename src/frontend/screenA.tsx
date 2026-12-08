@@ -6,6 +6,27 @@ import {
   ResetButton,
   SidebarLayout,
 } from "@coasti/planner-ui/components";
+import type {
+  ColumnOverrides,
+  ExtraColumns,
+} from "@coasti/planner-ui/components";
+
+const columnOverrides: ColumnOverrides = {
+  konto: { width: 120 },
+  betrag: { width: 120, align: "right" },
+  datum: { width: 120 },
+  is_active: { width: 60 },
+  can_edit_roles: { hidden: true },
+  status: { hidden: true },
+};
+
+const extraColumns: ExtraColumns = {
+  status_label: {
+    title: "Status",
+    label: (cell) => String(cell.row["status"] ?? ""),
+    width: 120,
+  },
+};
 
 export function ScreenA() {
   return (
@@ -23,7 +44,12 @@ export function ScreenA() {
           Notify the backend
         </ActionButton>
         <h4>SQLite Table</h4>
-        <DataTable filterIds={["dummy_filter"]} sourceSqlId="dummy_table" />
+        <DataTable
+          filterIds={["dummy_filter"]}
+          tableId="dummy_table"
+          columnOverrides={columnOverrides}
+          extraColumns={extraColumns}
+        />
         <PersistButton tableId="dummy_table" />
         <ResetButton tableId="dummy_table" />
       </SidebarLayout.Content>
