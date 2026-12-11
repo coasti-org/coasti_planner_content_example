@@ -13,7 +13,7 @@ export function ScreenA() {
       <SidebarLayout.Sidebar>
         <section>
           <h3>Filters</h3>
-          <DataFilter sourceSqlId="dummy_filter" />
+          <DataFilter filterId="dummy_filter" />
         </section>
       </SidebarLayout.Sidebar>
       <SidebarLayout.Content>
@@ -23,7 +23,7 @@ export function ScreenA() {
           Notify the backend
         </ActionButton>
         <h4>SQLite Table</h4>
-        <DataTable filterIds={["dummy_filter"]} sourceSqlId="dummy_table" />
+        <DataTable filterIds={["dummy_filter"]} tableId="dummy_table" />
         <PersistButton tableId="dummy_table" />
         <ResetButton tableId="dummy_table" />
       </SidebarLayout.Content>
