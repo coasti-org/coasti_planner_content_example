@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 
 from coasti_planner.extension.sdk import (
     Column,
-    ColumnStyle,
     DType,
     Table,
     WriteBack,
@@ -82,28 +81,24 @@ dummy_table = Table(
             name="Konto",
             data_type=DType.STRING,
             description="Sachkonto der Buchung",
-            style=ColumnStyle(width=120),
         ),
         Column(
             id="betrag",
             name="Betrag",
             data_type=DType.FLOAT,
             description="Betrag der Buchung in Euro",
-            style=ColumnStyle(width=120),
         ),
         Column(
             id="datum",
             name="Datum",
             data_type=DType.DATE,
             description="Datum der Buchung im ISO-Format",
-            style=ColumnStyle(width=120),
         ),
         Column(
             id="is_active",
             name="On?",
             data_type=DType.BOOLEAN,
             description="Gibt an, ob der Datensatz aktiv ist",
-            style=ColumnStyle(width=60),
         ),
         Column(
             id="can_edit_roles",
