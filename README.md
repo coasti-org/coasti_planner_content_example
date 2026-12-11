@@ -105,11 +105,14 @@ Visit `localhost:8000`; the extension hot-reloads from `http://localhost:5174`.
 
 ## Example CSV ingestion
 
-`src/backend/ingestions/read_csv.py` declares the `ingest_table` view and an
-ingestion that imports `data/ingest_valid.csv` into it. With the backend
-running, open `http://localhost:8000/test-upload`, choose this extension and
-**Import CSV**, then upload the valid file. `data/ingest_invalid.csv` uses
-`planned` instead of the required `soll` header and is rejected.
+`src/backend/ingestions/read_csv.py` declares the `ingest_table` table and an
+ingestion that imports CSV rows into it. With the backend running, open the
+extension's **Import CSV** screen, upload `data/ingest_valid.csv`, and the table
+below the dropzone refreshes with the imported rows. The optional `id` column is
+not required; the ingestion generates an ID when the column is missing.
+**Download test CSV** generates a 2 MB file in the browser and downloads it as
+`ingest_test.csv`. `data/ingest_invalid.csv` uses `planned` instead of the
+required `soll` header and is rejected.
 
 ## Extension Development
 
