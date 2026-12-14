@@ -9,7 +9,11 @@ import { OutletScreen } from "./outletScreen";
 import { ScreenA } from "./screenA";
 
 export function activate(context: ExtensionRuntimeContract): void {
-  context.setHomeScreen(HomePage, { name: "Home" });
+  context.setHomeScreen(HomePage, {
+    name: "Home",
+    outletIds: ["current_stage"],
+    actionIds: ["set_stage_draft", "set_stage_locked", "set_stage_done"],
+  });
   context.setCard(LandingPageCard);
   context.setStickyFilters(["kreis", "amt"]);
   context.addScreen(ApplicationScreen, {
