@@ -1,4 +1,4 @@
-import { Flex } from "antd";
+import { Button, Flex } from "antd";
 
 import {
   ActionButton,
@@ -12,6 +12,7 @@ import type {
   ColumnOverrides,
   ExtraColumns,
 } from "@coasti/planner-ui/components";
+import { useFilter } from "@coasti/planner-ui/contexts";
 
 const columnOverrides: ColumnOverrides = {
   konto: { width: 120 },
@@ -40,6 +41,10 @@ const extraColumns: ExtraColumns = {
 };
 
 export function ScreenA() {
+  const kreis = useFilter("kreis");
+  const amt = useFilter("amt");
+  const hasSelection = kreis.selected.length > 0 || amt.selected.length > 0;
+
   return (
     <SidebarLayout>
       <SidebarLayout.Sidebar>
@@ -54,6 +59,17 @@ export function ScreenA() {
               <h4 style={{ margin: 0 }}>Amt</h4>
               <DataFilter filterId="amt" multiple />
             </Flex>
+            {/* The Select's own clear works, but a labelled clear button is the
+                extension's job until the framework ships a prebuilt control. */}
+            <Button
+              disabled={!hasSelection}
+              onClick={() => {
+                kreis.setSelected([]);
+                amt.setSelected([]);
+              }}
+            >
+              Clear filters
+            </Button>
           </Flex>
         </section>
       </SidebarLayout.Sidebar>
