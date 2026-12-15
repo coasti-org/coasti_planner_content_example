@@ -11,11 +11,18 @@ import { ScreenA } from "./screenA";
 export function activate(context: ExtensionRuntimeContract): void {
   context.set_home_screen(HomePage, { name: "Home" });
   context.set_card(LandingPageCard);
+  context.set_sticky_filters(["dummy_filter"]);
   context.add_screen(ApplicationScreen, {
     id: "application",
     name: "Application",
   });
-  context.add_screen(ScreenA, { id: "A", name: "Screen A" });
+  context.add_screen(ScreenA, {
+    id: "A",
+    name: "Screen A",
+    tableIds: ["dummy_table"],
+    filterIds: ["dummy_filter"],
+    actionIds: ["dummy_notify_action"],
+  });
   context.add_screen(AgreementScreen, {
     id: "agreement",
     name: "Agreement",
@@ -23,6 +30,12 @@ export function activate(context: ExtensionRuntimeContract): void {
   context.add_screen(IngestionScreen, {
     id: "ingestion",
     name: "Import CSV",
+    tableIds: ["ingest_table"],
+    actionIds: ["clear_ingest_table"],
   });
-  context.add_screen(OutletScreen, { id: "outlets", name: "Outlets" });
+  context.add_screen(OutletScreen, {
+    id: "outlets",
+    name: "Outlets",
+    outletIds: ["has_draft_rows", "amt_options"],
+  });
 }
