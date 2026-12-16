@@ -8,10 +8,10 @@
 
 Both install Node, pnpm, uv, and the pinned `coasti-planner` release into a
 shared venv at `/opt/coasti/venv`. The recommended entry point is
-[`../content_example.code-workspace`](../content_example.code-workspace), which
+[`../coasti_planner_content_example.code-workspace`](../coasti_planner_content_example.code-workspace), which
 carries the shared editor settings; the container definition lives in
-[`../.devcontainer/`](../.devcontainer/). Host setup and the example accounts
-are documented in the root [`README.md`](../README.md).
+[`../.devcontainer/`](../.devcontainer/). Host setup is documented in the root
+[`README.md`](../README.md).
 
 ## Prerequisites
 
@@ -31,8 +31,8 @@ Exporting `REGISTRY_RO_TOKEN` in the host environment also works; a filled
 
 ## Dev container (recommended)
 
-Open [`../content_example.code-workspace`](../content_example.code-workspace) in
-VS Code, then run **Dev Containers: Open Workspace in Container...**. Set the
+Open [`../coasti_planner_content_example.code-workspace`](../coasti_planner_content_example.code-workspace)
+in VS Code, then run **Dev Containers: Open Workspace in Container...**. Set the
 token in [`.env`](#prerequisites) first. The workspace file carries the shared
 editor settings; the container adds the interpreter paths and extensions. The
 first start builds the `dev` stage and installs dependencies into Docker
@@ -43,10 +43,9 @@ If post-create already failed because the token was missing, create `.env` and
 run `bash .devcontainer/post-create.sh` in a container terminal; no rebuild is
 needed.
 
-The container is named `coasti-planner-content-example-dev` via `runArgs`, so it
-is easy to identify in Docker Desktop. Rebuilding replaces it; if Docker reports
-a name conflict, remove the old container with
-`docker rm -f coasti-planner-content-example-dev`.
+The container is named `coasti_planner_content_example-dev` via `runArgs`, so it is easy to
+identify in Docker Desktop. Rebuilding replaces it; if Docker reports a name
+conflict, remove the old container with `docker rm -f coasti_planner_content_example-dev`.
 
 Use two integrated terminals, or the `dev:backend` / `dev:extension` tasks:
 
@@ -94,17 +93,17 @@ Create `.env` as described in [Prerequisites](#prerequisites), then run these
 from the extension root:
 
 ```bash
-docker build --target dev -f docker/Dockerfile -t coasti-planner-content-example-dev .
+docker build --target dev -f docker/Dockerfile -t coasti_planner_content_example-dev .
 
-docker run --rm -it --init --name coasti-planner-content-example-dev \
+docker run --rm -it --init --name coasti_planner_content_example-dev \
   --user node \
-  -w /workspaces/content_example \
+  -w /workspaces/coasti_planner_content_example \
   --env-file .env \
-  -v "$PWD:/workspaces/content_example" \
-  -v content_example-node-modules:/workspaces/content_example/node_modules \
+  -v "$PWD:/workspaces/coasti_planner_content_example" \
+  -v coasti_planner_content_example-node-modules:/workspaces/coasti_planner_content_example/node_modules \
   -v coasti-pnpm-store:/pnpm-store \
   -p 8000:8000 -p 5174:5174 \
-  coasti-planner-content-example-dev bash
+  coasti_planner_content_example-dev bash
 ```
 
 Inside the container, prepare the workspace and start the backend:
@@ -117,13 +116,13 @@ coasti-planner --config config.dev.yml run
 In a second host terminal, start the extension and run the checks:
 
 ```bash
-docker exec -it coasti-planner-content-example-dev pnpm dev
-docker exec -it coasti-planner-content-example-dev pnpm check
+docker exec -it coasti_planner_content_example-dev pnpm dev
+docker exec -it coasti_planner_content_example-dev pnpm check
 ```
 
 Open `http://localhost:8000`. Edits on the host are visible through the bind
-mount. Stop the stack with `docker stop coasti-planner-content-example-dev`;
-`--rm` removes the container, while the named volumes persist.
+mount. Stop the stack with `docker stop coasti_planner_content_example-dev`; `--rm` removes
+the container, while the named volumes persist.
 
 **Notes**
 
@@ -162,10 +161,9 @@ Open `http://localhost:8000`.
 
 - The compose file uses the `prod` stage; the dev container uses the `dev`
   stage.
-- The image installs Node, pnpm, uv, and the pinned `coasti-planner` release,
-  which bundles both the production and the development framework assets. The
-  pin must expose the model API this extension uses; bump `COASTI_VERSION` once
-  a framework branch with unreleased changes is published.
+- The image installs Node, pnpm, uv, and the pinned `coasti-planner` framework
+  release, which bundles both the production and the development framework
+  assets. Update the project with Copier to move to a new framework release.
 - Compose mounts this repository at `/app` and keeps `node_modules` and the pnpm
   store in Docker volumes.
 - Rebuild the image after changing `entrypoint.prod.sh`.
@@ -176,7 +174,7 @@ Open `http://localhost:8000`.
 
 ## How it works
 
-`content_example.code-workspace` is the entry point for users: it carries the
+`coasti_planner_content_example.code-workspace` is the entry point for users: it carries the
 shared editor settings and extension recommendations. `.devcontainer` is a VS
 Code convention, not a Docker feature. Docker builds and runs the container; VS
 Code reads `devcontainer.json`, builds the `dev` target, creates the container,
@@ -185,14 +183,14 @@ the host as a bind mount at `/workspaces/<repo>`.
 
 ### Lifecycle
 
-| Stage               | When                                   | What happens                                                                                                            |
-| ------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Image build         | on create or rebuild                   | `Dockerfile` target `dev` installs the toolchain: Node, pnpm, uv, Python, pinned `coasti-planner`, git/sudo, Ruff, mypy |
-| Container creation  | once per container, also after rebuild | bind mount, named volumes, `init`, unprivileged remote user                                                             |
-| `postCreateCommand` | once per creation or rebuild           | load token, chown volumes, write pnpm auth config, `pnpm install`, `config.dev.yml`, dummy DB                           |
-| VS Code attach      | after setup                            | server and remote extensions start in the container                                                                     |
-| `postStartCommand`  | every start                            | `pnpm install --frozen-lockfile` re-sync                                                                                |
-| Terminal            | on demand                              | `coasti-planner --config config.dev.yml run`, `pnpm dev`                                                                |
+| Stage               | When                                   | What happens                                                                                         |
+| ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Image build         | on create or rebuild                   | `Dockerfile` target `dev` installs the toolchain: Node, pnpm, uv, Python, pinned `coasti-planner`    |
+| Container creation  | once per container, also after rebuild | bind mount, named volumes, `init`, unprivileged remote user                                          |
+| `postCreateCommand` | once per creation or rebuild           | load token, chown volumes, write pnpm auth config, `pnpm install`, `config.dev.yml`                  |
+| VS Code attach      | after setup                            | server and remote extensions start in the container                                                  |
+| `postStartCommand`  | every start                            | `pnpm install --frozen-lockfile` re-sync                                                             |
+| Terminal            | on demand                              | `coasti-planner --config config.dev.yml run`, `pnpm dev`                                            |
 
 ### Where things live
 

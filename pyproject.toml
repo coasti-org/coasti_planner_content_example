@@ -1,6 +1,7 @@
 # Python packages the checks and the runtime use. CI, the dev container, and
 # .github/actions/setup-backend install this group, so the pins live in one
-# place. Keep coasti-planner in sync with COASTI_VERSION in docker/Dockerfile.
+# place. Keep coasti-planner in sync with COASTI_PLANNER_VERSION in
+# docker/Dockerfile.
 [dependency-groups]
 dev = [
   "coasti-planner==0.3.0",

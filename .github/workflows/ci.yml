@@ -1,8 +1,7 @@
-{% raw %}name: CI
+name: CI
 
-# Shipped to generated projects. The template repository runs its own pipeline
-# from .github/workflows/template-ci.yml: it renders this project first, then
-# runs the checks through the same .github/actions/ setup steps.
+# CI for the example content package: it runs the same setup actions and checks
+# as generated content packages.
 
 on:
   pull_request:
@@ -42,4 +41,4 @@ jobs:
         run: pnpm check
 
       - name: Build extension
-        run: pnpm build{% endraw %}
+        run: pnpm build

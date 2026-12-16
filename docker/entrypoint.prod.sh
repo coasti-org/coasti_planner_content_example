@@ -16,7 +16,11 @@ cleanup_registry_token() {
 pnpm config set store-dir /pnpm_store
 trap cleanup_registry_token EXIT
 pnpm config set "$registry_token_key" "$(cat "$registry_token_file")"
-pnpm install --frozen-lockfile
+if [ -f pnpm-lock.yaml ]; then
+  pnpm install --frozen-lockfile
+else
+  pnpm install
+fi
 cleanup_registry_token
 trap - EXIT
 

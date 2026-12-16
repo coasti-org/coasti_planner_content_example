@@ -1,0 +1,32 @@
+# Metadata and information required for installation via coasti
+
+# Unique ID; should follow the company_my_product format and contain no special
+# characters other than _
+# Used as the frontend and backend project/module ID.
+id: coasti_planner_content_example
+
+# You should use the shorthand as prefix, e.g. for environment variables and
+# other places where you need a minimal identifier.
+# coasti cannot enforce this, but it is good practice. Feel free to add some
+# consistency tests to your extension.
+id_shorthand: cpce
+
+# The name appears, for example, in the frontend dashboard, but, like id_shorthand
+# must be kept consistent manually by extension devs.
+name: "Coasti Planner Content Example"
+description: "Example content package for local framework development."
+
+# The extension version follows SemVer and is independent of the Coasti
+# Planner framework version.
+version: "0.3.0"
+
+# All settings above are expected for _any_ coasti product.
+# The following ones are only needed for extensions of the coasti planner framework:
+coasti_planner_extension:
+  # Where to place the build artifacts of the frontend
+  frontend_build_folder: ./dist
+
+  # Which folders should the (python) backend scan for models?
+  # This is the place for your definitions of tables, filters, actions etc.
+  py_folders:
+    - ./src/backend/

@@ -20,7 +20,7 @@
     {
       "label": "dev:backend",
       "type": "shell",
-      "command": "coasti-planner config.dev.yml",
+      "command": "coasti-planner --config config.dev.yml run",
       "problemMatcher": []
     },
     {

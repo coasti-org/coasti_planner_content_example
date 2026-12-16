@@ -1,6 +1,6 @@
 {
-  "name": "{{ product_id }}",
-  "version": "{{ version }}",
+  "name": "coasti_planner_content_example",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {

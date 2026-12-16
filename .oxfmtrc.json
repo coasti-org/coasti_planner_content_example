@@ -28,7 +28,7 @@
     "**/*.toml",
     "**/*.lock",
     "pnpm-lock.yaml",
-    "**/copier_questions.yml",
+    "**/README.md",
     "**/.copier-answers.yml"
   ]
 }

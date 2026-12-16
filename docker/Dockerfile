@@ -7,7 +7,7 @@ FROM ghcr.io/astral-sh/uv:0.11.28 AS uv
 # root (compose) and the non-root dev-container user.
 FROM node:24-bookworm-slim AS base
 
-ARG COASTI_VERSION=0.3.0
+ARG COASTI_PLANNER_VERSION=0.3.0
 ARG PNPM_VERSION=11.27.0
 
 ENV PATH="/opt/coasti/venv/bin:${PATH}" \
@@ -26,7 +26,7 @@ RUN apt-get update \
     && uv python install 3.13 \
     && uv venv /opt/coasti/venv --python 3.13 \
     && uv pip install --python /opt/coasti/venv/bin/python \
-        "coasti-planner==${COASTI_VERSION}" \
+        "coasti-planner==${COASTI_PLANNER_VERSION}" \
     && chmod -R a+rX /opt/coasti /opt/uv
 
 FROM base AS prod
@@ -45,7 +45,8 @@ ARG MYPY_VERSION=2.3.1
 
 # The touch is a stopgap until the coasti-planner wheel ships the PEP 561
 # marker. Without it mypy treats the installed framework as untyped and strict
-# mode fails with import-untyped. Remove once COASTI_VERSION includes py.typed.
+# mode fails with import-untyped. Remove once COASTI_PLANNER_VERSION includes
+# py.typed.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends git curl sudo \
     && rm -rf /var/lib/apt/lists/* \
