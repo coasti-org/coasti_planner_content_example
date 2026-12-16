@@ -9,7 +9,7 @@ Example content package for the Coasti Planner: a React extension in
 ### Make changes using the dev container
 
 1. Install Docker and the VS Code Dev Containers extension.
-2. Open [`content_example.code-workspace`](content_example.code-workspace)
+2. Open [`coasti_planner_content_example.code-workspace`](coasti_planner_content_example.code-workspace)
 3. Create a .env to hold the REGISTRY_RO_TOKEN needed for framework
    installation.
 4. Run **Dev Containers: Open Workspace in Container...**.
@@ -34,8 +34,8 @@ docker compose -f docker/docker-compose.prod.yaml up --build
 
 ## Run on Host
 
-Open [`content_example.code-workspace`](content_example.code-workspace) for the
-same editor settings. The dev container supplies the Python interpreter; on the
+Open [`coasti_planner_content_example.code-workspace`](coasti_planner_content_example.code-workspace)
+for the same editor settings. The dev container supplies the Python interpreter; on the
 host, select `.venv/bin/python` if the Python extension does not discover it.
 
 ### Install
@@ -114,50 +114,25 @@ not required; the ingestion generates an ID when the column is missing.
 `ingest_test.csv`. `data/ingest_invalid.csv` uses `planned` instead of the
 required `soll` header and is rejected.
 
-## Extension Development
+## Update from the template
 
-This repository is a Copier template. Use it to create a new extension
-repository.
-
-### Install Copier
-
-```bash
-uv tool install copier
-```
-
-### Create a new extension
-
-Clone this template and render it with the product details:
-
-```bash
-copier copy https://github.com/coasti-org/coasti_planner_content_example <new-extension-path>
-```
-
-Copier asks for the product ID and name; the answers are stored in
-`.copier-answers.yml`. It uses the answer to generate `coasti.yml` for your
-product.
-
-### Update to a newer version
-
+This example content package was generated from the Coasti Planner framework's
+Copier template; the upstream template is recorded in `.copier-answers.yml`.
 Before updating, have a look at the
 [framework changelog](https://git.linkfish.eu/coasti/coasti_planner/src/branch/main/CHANGELOG.md).
 In our current early development phase, expect breaking changes.
-
-Copier uses this template repository's tags as versions. Pushing a `v*` tag runs
-CI and creates a GitHub Release after the checks pass. CI requires a repository
-secret named `REGISTRY_RO_TOKEN` to install private `@coasti` packages.
 
 ```bash
 copier update --trust
 ```
 
-To pin a specific version, pass the tag:
+To pin a specific framework tag, pass it explicitly:
 
 ```bash
-copier update --vcs-ref v1.1.0
+copier update --trust --vcs-ref <framework-tag>
 ```
 
-### Development users
+## Development users
 
 The backend seeds these accounts the first time it starts against an empty meta
 database (`data/coasti_planner.sqlite`). The password is always the username;
