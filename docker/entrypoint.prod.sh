@@ -26,4 +26,4 @@ trap - EXIT
 
 pnpm build
 
-exec coasti-planner --config config.prod.example.yml run
+exec coasti-planner --config config.prod.yml run

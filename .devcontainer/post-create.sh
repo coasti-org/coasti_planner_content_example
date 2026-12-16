@@ -2,8 +2,8 @@
 # Runs once after the container is created or rebuilt. The image provides the
 # pinned toolchain; this script prepares workspace state that cannot live in an
 # image: install dependencies into the workspace's node_modules volume, make
-# Docker-created volume mounts writable, load the registry token, and create the
-# local config.
+# Docker-created volume mounts writable, load the registry token, and install
+# dependencies.
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -58,4 +58,3 @@ else
   CI=true pnpm install
 fi
 
-[ -f config.dev.yml ] || cp config.dev.example.yml config.dev.yml
