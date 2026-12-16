@@ -37,7 +37,7 @@ token in [`.env`](#prerequisites) first. The workspace file carries the shared
 editor settings; the container adds the interpreter paths and extensions. The
 first start builds the `dev` stage and installs dependencies into Docker
 volumes; this takes a few minutes. The post-create script also copies
-`config.dev.example.yml` to `config.dev.yml` when it is missing.
+the example `config.dev.yml` is checked in with the repository.
 
 If post-create already failed because the token was missing, create `.env` and
 run `bash .devcontainer/post-create.sh` in a container terminal; no rebuild is
@@ -129,8 +129,9 @@ the container, while the named volumes persist.
 - The command mirrors the mounts, volumes, user, and ports from
   `.devcontainer/devcontainer.json`; keep them in sync. The token comes from
   `--env-file .env`.
-- `post-create.sh` loads the token from `.env`, installs dependencies into the
-  workspace volume, and writes `config.dev.yml`. Run it once per new container.
+- `post-create.sh` loads the token from `.env` and installs dependencies into the
+  workspace volume. The example `config.dev.yml` is checked in. Run it once per
+  new container.
 - On Linux, the container runs as uid/gid 1000 (`node`). If your host UID
   differs, use the Dev Containers CLI, which remaps the UID, or adjust the mount
   ownership.
@@ -187,7 +188,7 @@ the host as a bind mount at `/workspaces/<repo>`.
 | ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Image build         | on create or rebuild                   | `Dockerfile` target `dev` installs the toolchain: Node, pnpm, uv, Python, pinned `coasti-planner`    |
 | Container creation  | once per container, also after rebuild | bind mount, named volumes, `init`, unprivileged remote user                                          |
-| `postCreateCommand` | once per creation or rebuild           | load token, chown volumes, write pnpm auth config, `pnpm install`, `config.dev.yml`                  |
+| `postCreateCommand` | once per creation or rebuild           | load token, chown volumes, write pnpm auth config, `pnpm install`                                    |
 | VS Code attach      | after setup                            | server and remote extensions start in the container                                                  |
 | `postStartCommand`  | every start                            | `pnpm install --frozen-lockfile` re-sync                                                             |
 | Terminal            | on demand                              | `coasti-planner --config config.dev.yml run`, `pnpm dev`                                            |

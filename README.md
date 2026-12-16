@@ -1,8 +1,10 @@
 # Example extension (content package)
 
-Example content package for the Coasti Planner: a React extension in
+Complete example content package for the Coasti Planner: a React extension in
 `src/frontend/` and Python extension modules in `src/backend/` (`tables/`,
-`filters/`, `actions/`, `outlets/`, and `ingestions/`).
+`filters/`, `actions/`, `outlets/`, and `ingestions/`). Everything in this
+repository is a working example: source code, configuration files, scripts, and
+demo databases are checked in as reference content.
 
 ## Run in Docker
 
@@ -65,7 +67,7 @@ uv pip install --python .venv/bin/python --group dev
 source .venv/bin/activate
 ```
 
-Generate the dummy database:
+The example database `data/dummy.sqlite` is checked in. Regenerate it with:
 
 ```bash
 python ./scripts/generate_dummy_database.py
@@ -73,14 +75,15 @@ python ./scripts/generate_dummy_database.py
 
 ### Configs
 
-The backend is always started with a runtime config. Keep it in this directory
-(the extension root): relative paths such as `extensions[].path` and `database`
-resolve against the config file. Start the backend with `config.dev.example.yml`
-/ `config.prod.example.yml` directly, or copy one to keep local settings:
+The backend is always started with a runtime config. This example checks in
+both example configurations in the extension root:
 
-```bash
-cp config.dev.example.yml config.dev.yml
-```
+- `config.dev.yml` — development mode with the extension Vite dev server
+- `config.prod.yml` — production mode serving the built extension
+
+Relative paths such as `extensions[].path` and `database` resolve against the
+config file. Start the backend with one of these files directly, or pass your
+own config path.
 
 ### Run
 
@@ -88,14 +91,14 @@ cp config.dev.example.yml config.dev.yml
 
 ```bash
 pnpm build
-coasti-planner --config config.prod.example.yml run
+coasti-planner --config config.prod.yml run
 ```
 
 **Development (backend reload + Vite dev server)**
 
 ```bash
 # terminal 1
-coasti-planner --config config.dev.example.yml run
+coasti-planner --config config.dev.yml run
 
 # terminal 2
 pnpm dev
@@ -123,7 +126,7 @@ Before updating, have a look at the
 In our current early development phase, expect breaking changes.
 
 ```bash
-copier update --trust
+copier update --trust --skip-answered
 ```
 
 To pin a specific framework tag, pass it explicitly:
