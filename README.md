@@ -123,7 +123,6 @@ This example content package was generated from the Coasti Planner framework's
 Copier template; the upstream template is recorded in `.copier-answers.yml`.
 Before updating, have a look at the
 [framework changelog](https://git.linkfish.eu/coasti/coasti_planner/src/branch/main/CHANGELOG.md).
-In our current early development phase, expect breaking changes.
 
 ```bash
 copier update --trust --skip-answered
@@ -137,10 +136,10 @@ copier update --trust --vcs-ref <framework-tag>
 
 ## Development users
 
-The backend seeds these accounts the first time it starts against an empty meta
-database (`data/coasti_planner.sqlite`). The password is always the username;
-they exist to exercise roles and cell permissions and must not be used outside
-local development.
+The backend no longer seeds users on startup. The checked-in example meta
+database (`data/coasti_planner.sqlite`) already contains these accounts and
+their roles. The password is always the username; they exist to exercise roles
+and cell permissions and must not be used outside local development.
 
 | Username     | Password     | Roles                             |
 | ------------ | ------------ | --------------------------------- |
@@ -154,6 +153,7 @@ extension's `src/backend/tables/dummy_table.py`: a user may edit a `betrag` or
 their roles and the row is in `draft` status. The framework-owned `admin` role
 stays internal and is not exposed to extensions.
 
-Seeding only runs while the users table is empty. Delete the meta database (or
-its Docker volume) to seed again. The accounts are hardcoded in the framework's
-`coasti_planner/db/seed.py` until user management exists.
+To start from a fresh meta database, delete `data/coasti_planner.sqlite` and run
+`coasti-planner --config config.dev.yml seed-admin` to create the first
+administrator. Add further accounts with
+`coasti-planner --as admin users add`.
