@@ -9,31 +9,31 @@ import { OutletScreen } from "./outletScreen";
 import { ScreenA } from "./screenA";
 
 export function activate(context: ExtensionRuntimeContract): void {
-  context.set_home_screen(HomePage, { name: "Home" });
-  context.set_card(LandingPageCard);
-  context.set_sticky_filters(["kreis", "amt"]);
-  context.add_screen(ApplicationScreen, {
+  context.setHomeScreen(HomePage, { name: "Home" });
+  context.setCard(LandingPageCard);
+  context.setStickyFilters(["kreis", "amt"]);
+  context.addScreen(ApplicationScreen, {
     id: "application",
     name: "Application",
   });
-  context.add_screen(ScreenA, {
+  context.addScreen(ScreenA, {
     id: "A",
     name: "Screen A",
     tableIds: ["dummy_table"],
     filterIds: ["kreis", "amt"],
     actionIds: ["dummy_notify_action"],
   });
-  context.add_screen(AgreementScreen, {
+  context.addScreen(AgreementScreen, {
     id: "agreement",
     name: "Agreement",
   });
-  context.add_screen(IngestionScreen, {
+  context.addScreen(IngestionScreen, {
     id: "ingestion",
     name: "Import CSV",
     tableIds: ["ingest_table"],
     actionIds: ["clear_ingest_table"],
   });
-  context.add_screen(OutletScreen, {
+  context.addScreen(OutletScreen, {
     id: "outlets",
     name: "Outlets",
     outletIds: ["has_draft_rows", "amt_options"],
