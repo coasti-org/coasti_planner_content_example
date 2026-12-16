@@ -13,6 +13,7 @@ dist/
 build/
 coasti_planner.sqlite*
 data/*.sqlite*
+!data/dummy.sqlite
 
 # log files
 *.log
