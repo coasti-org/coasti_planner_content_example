@@ -11,9 +11,6 @@ htmlcov/
 coverage.xml
 dist/
 build/
-coasti_planner.sqlite*
-data/*.sqlite*
-!data/dummy.sqlite
 
 # log files
 *.log
@@ -22,10 +19,6 @@ data/*.sqlite*
 .env
 .env.*
 !.env.example
-
-# Local runtime configs
-config.dev.yml
-config.prod.yml
 
 # Node (frontend)
 node_modules/
