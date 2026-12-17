@@ -1,7 +1,7 @@
 name: CI
 
-# CI for the example content package: it runs the same setup actions and checks
-# as generated content packages.
+# Shipped to generated projects. The framework repository renders this project
+# from its own CI and verifies it with template/copier/verify.sh.
 
 on:
   pull_request:

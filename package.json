@@ -1,6 +1,6 @@
 {
   "name": "coasti_planner_content_example",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -26,8 +26,8 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
-    "@coasti/planner-contract": "0.3.0",
-    "@coasti/planner-ui": "0.3.0",
+    "@coasti/planner-contract": "0.4.0",
+    "@coasti/planner-ui": "0.4.0",
     "@module-federation/vite": "^1.23.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.0.0",

@@ -1,5 +1,5 @@
 {
-  "name": "Coasti Planner Content Example",
+  "name": "coasti Planner Content Example",
   "build": {
     "context": "..",
     "dockerfile": "../docker/Dockerfile",

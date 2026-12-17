@@ -7,7 +7,7 @@ FROM ghcr.io/astral-sh/uv:0.11.28 AS uv
 # root (compose) and the non-root dev-container user.
 FROM node:24-bookworm-slim AS base
 
-ARG COASTI_PLANNER_VERSION=0.3.0
+ARG COASTI_PLANNER_VERSION=0.4.0
 ARG PNPM_VERSION=11.27.0
 
 ENV PATH="/opt/coasti/venv/bin:${PATH}" \
@@ -26,7 +26,7 @@ RUN apt-get update \
     && uv python install 3.13 \
     && uv venv /opt/coasti/venv --python 3.13 \
     && uv pip install --python /opt/coasti/venv/bin/python \
-        "coasti-planner==${COASTI_PLANNER_VERSION}" \
+    "coasti-planner==${COASTI_PLANNER_VERSION}" \
     && chmod -R a+rX /opt/coasti /opt/uv
 
 FROM base AS prod
@@ -53,7 +53,7 @@ RUN apt-get update \
     && echo 'node ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/node \
     && chmod 0440 /etc/sudoers.d/node \
     && uv pip install --python /opt/coasti/venv/bin/python \
-        "ruff==${RUFF_VERSION}" \
-        "mypy==${MYPY_VERSION}" \
+    "ruff==${RUFF_VERSION}" \
+    "mypy==${MYPY_VERSION}" \
     && touch /opt/coasti/venv/lib/python3.13/site-packages/coasti_planner/py.typed \
     && chmod -R a+rX /opt/coasti

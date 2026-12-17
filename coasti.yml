@@ -18,7 +18,7 @@ description: "Example content package for local framework development."
 
 # The extension version follows SemVer and is independent of the Coasti
 # Planner framework version.
-version: "0.3.0"
+version: "0.4.0"
 
 # All settings above are expected for _any_ coasti product.
 # The following ones are only needed for extensions of the coasti planner framework:
