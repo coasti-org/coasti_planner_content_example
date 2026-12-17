@@ -1,5 +1,5 @@
 {
-  "name": "Coasti content extension",
+  "name": "coasti Planner Content Example",
   "build": {
     "context": "..",
     "dockerfile": "../docker/Dockerfile",
@@ -7,7 +7,7 @@
   },
   "remoteUser": "node",
   "init": true,
-  "runArgs": ["--name", "coasti-planner-content-example-dev"],
+  "runArgs": ["--name", "coasti_planner_content_example-dev"],
   "containerEnv": {
     "REGISTRY_RO_TOKEN": "${localEnv:REGISTRY_RO_TOKEN}"
   },
@@ -16,7 +16,7 @@
     "source=coasti-pnpm-store,target=/pnpm-store,type=volume"
   ],
   "postCreateCommand": "bash .devcontainer/post-create.sh",
-  "postStartCommand": "CI=true pnpm install --frozen-lockfile",
+  "postStartCommand": "if [ -f pnpm-lock.yaml ]; then CI=true pnpm install --frozen-lockfile; else CI=true pnpm install; fi",
   "forwardPorts": [8000, 5174],
   "portsAttributes": {
     "8000": {

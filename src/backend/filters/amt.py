@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from coasti_planner.extension.sdk.filter import SQLFilter
+from coasti_planner.extension.sdk import SQLFilter
 
-dummy_filter = SQLFilter(
-    id="dummy_filter",
+amt = SQLFilter(
+    id="amt",
     name="Amt",
     description="Filter by Amt",
     target_column="amt",

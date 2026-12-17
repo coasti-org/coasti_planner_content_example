@@ -61,4 +61,12 @@ runs:
       shell: bash
       env:
         WORKING_DIRECTORY: ${{ inputs.working-directory }}
-      run: pnpm --dir "$WORKING_DIRECTORY" install --frozen-lockfile
+      # A freshly generated project has no lockfile yet; the first install
+      # creates it, later installs and CI verify it.
+      run: |
+        set -euo pipefail
+        if [ -f "$WORKING_DIRECTORY/pnpm-lock.yaml" ]; then
+          pnpm --dir "$WORKING_DIRECTORY" install --frozen-lockfile
+        else
+          pnpm --dir "$WORKING_DIRECTORY" install
+        fi

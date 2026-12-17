@@ -1,8 +1,7 @@
-{% raw %}name: CI
+name: CI
 
-# Shipped to generated projects. The template repository runs its own pipeline
-# from .github/workflows/template-ci.yml: it renders this project first, then
-# runs the checks through the same .github/actions/ setup steps.
+# Shipped to generated projects. The framework repository renders this project
+# from its own CI and verifies it with template/copier/verify.sh.
 
 on:
   pull_request:
@@ -42,4 +41,4 @@ jobs:
         run: pnpm check
 
       - name: Build extension
-        run: pnpm build{% endraw %}
+        run: pnpm build

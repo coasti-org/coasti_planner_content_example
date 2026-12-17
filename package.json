@@ -1,6 +1,6 @@
 {
-  "name": "{{ product_id }}",
-  "version": "{{ version }}",
+  "name": "coasti_planner_content_example",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,13 +20,14 @@
   "dependencies": {
     "@vitejs/plugin-react": "^6.1.1",
     "antd": "^6.6.5",
+    "lucide-react": "^1.55.0",
     "mermaid": "^12.2.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
-    "@coasti/planner-contract": "0.3.0",
-    "@coasti/planner-ui": "0.3.0",
+    "@coasti/planner-contract": "0.4.0",
+    "@coasti/planner-ui": "0.4.0",
     "@module-federation/vite": "^1.23.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.0.0",

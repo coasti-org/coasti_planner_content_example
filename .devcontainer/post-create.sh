@@ -2,8 +2,8 @@
 # Runs once after the container is created or rebuilt. The image provides the
 # pinned toolchain; this script prepares workspace state that cannot live in an
 # image: install dependencies into the workspace's node_modules volume, make
-# Docker-created volume mounts writable, load the registry token, and create
-# local config/database files.
+# Docker-created volume mounts writable, load the registry token, and create the
+# local config.
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -50,8 +50,12 @@ pnpm config set store-dir /pnpm-store
 chmod 600 "${XDG_CONFIG_HOME:-$HOME/.config}/pnpm/auth.ini"
 
 # No TTY during postCreate; CI mode lets pnpm replace an incompatible persisted
-# node_modules volume instead of aborting.
-CI=true pnpm install --frozen-lockfile
+# node_modules volume instead of aborting. The first install creates the
+# lockfile; later installs verify it.
+if [ -f pnpm-lock.yaml ]; then
+  CI=true pnpm install --frozen-lockfile
+else
+  CI=true pnpm install
+fi
 
 [ -f config.dev.yml ] || cp config.dev.example.yml config.dev.yml
-[ -f data/dummy.sqlite ] || python scripts/generate_dummy_database.py
